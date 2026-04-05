@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Spinz BB Talc | Sample Box Audit Report - Madurai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f7;
+            color: #1a2c3e;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0b3b2f 0%, #1a5f6e 100%);
+            border-radius: 32px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 12px 25px -8px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .badge-location {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .tree-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .tree-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1f5e4b;
+            border-left: 4px solid #289672;
+            padding-left: 1rem;
+        }
+        .hierarchy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .root {
+            background: #1f5e4b;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .level {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 0.8rem 0;
+            position: relative;
+        }
+        .node {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 0.6rem 1.2rem;
+            text-align: center;
+            min-width: 130px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .node strong {
+            font-size: 1.4rem;
+            display: block;
+            color: #1e6f5c;
+        }
+        .node-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #4a5b6e;
+        }
+        .branch-line {
+            width: 100%;
+            text-align: center;
+            margin: 0.2rem 0;
+        }
+        .arrow-down {
+            font-size: 1.4rem;
+            color: #289672;
+            margin: 0.2rem 0;
+        }
+        .stats-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .stat-badge {
+            background: #f1f5f9;
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .split-section {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .split-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1f3b4c;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid #e9edf2;
+            background: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+        th {
+            background: #eef2f8;
+            padding: 10px 8px;
+            font-weight: 600;
+            color: #1f3b4c;
+            text-align: left;
+        }
+        td {
+            padding: 8px 8px;
+            border-bottom: 1px solid #eef2f5;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .badge-exhaust { background: #fbe9e7; color: #c73c2b; }
+        .badge-present { background: #e0f2e9; color: #1f7840; }
+        .badge-never { background: #ffefdb; color: #c97e0a; }
+        .color-change-up { background: #d9f0e3; }
+        .color-change-down { background: #ffe6e5; }
+
+        .insight-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-left: 5px solid #289672;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-card {
+            background: #f9fbfe;
+            border-radius: 24px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #e2edf2;
+        }
+        .kpi-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e6f5c;
+            line-height: 1.2;
+        }
+        .kpi-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #5e6f8d;
+            letter-spacing: 0.3px;
+        }
+        .kpi-sub {
+            font-size: 0.7rem;
+            color: #6c86a3;
+            margin-top: 6px;
+        }
+
+        .footnote {
+            background: #f0f4f9;
+            border-radius: 20px;
+            padding: 0.8rem;
+            font-size: 0.7rem;
+            color: #4a627a;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        @media (max-width: 800px) {
+            .two-col { grid-template-columns: 1fr; }
+            body { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📦 Spinz BB Talc | Sample Box Audit Report</h1>
+        <div class="badge-location">📍 Audit zone: Madurai</div>
+    </div>
+
+    <!-- HIERARCHICAL TREE DIAGRAM -->
+    <div class="tree-card">
+        <div class="tree-title">🌿 Distribution hierarchy & sample box status</div>
+        <div class="hierarchy">
+            <div class="root">📊 Total outlets visited: 43</div>
+            <div class="branch-line">│</div>
+            <div class="level">
+                <div class="node"><strong>5</strong><div class="node-label">🔒 Closed / Not operating</div></div>
+                <div class="node"><strong>38</strong><div class="node-label">✅ Open outlets (active)</div></div>
+            </div>
+            <div class="arrow-down">▼</div>
+            <div class="branch-line">Open outlets breakdown</div>
+            <div class="level">
+                <div class="node"><strong>7</strong><div class="node-label">❌ Never Received box</div></div>
+                <div class="node"><strong>5</strong><div class="node-label">📦 Exhausted (fully given)</div></div>
+                <div class="node"><strong>26</strong><div class="node-label">🎁 Box Present (stock still available)</div></div>
+            </div>
+            <div class="stats-mini">
+                <span class="stat-badge">📆 Avg exhaustion days: 24 days</span>
+                <span class="stat-badge">🏪 26 outlets with live sample box</span>
+                <span class="stat-badge">📉 5 exhausted from previous distribution</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PREVIOUS vs NOW : SIDE BY SIDE -->
+    <div class="split-section">
+        <div class="split-title">🔄 Previous vs Now | Sample box status transition</div>
+        <div class="two-col">
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Outlet</th><th>Previous</th><th>Now</th></tr></thead>
+                    <tbody id="prevNowLeft"></tbody>
+                </table>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Outlet</th><th>Previous</th><th>Now</th></tr></thead>
+                    <tbody id="prevNowRight"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXHAUSTED SECTION - Customer Feedback column removed -->
+    <div class="insight-card">
+        <div class="section-title">⚡ Exhausted sample boxes (including newly exhausted from visit 2)</div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Outlet</th>
+                        <th>Status Change</th>
+                        <th>Exhausted Days</th>
+                        <th>Switching Observed</th>
+                        <th>Key Barrier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SRI ANNAI FANCY</td>
+                        <td>Already exhausted (visit1→visit2)</td>
+                        <td>35</td>
+                        <td>Some</td>
+                        <td>product results</td>
+                    </tr>
+                    <tr>
+                        <td>S K FANCY STORE</td>
+                        <td>Already exhausted</td>
+                        <td>25</td>
+                        <td>Some</td>
+                        <td>product results</td>
+                    </tr>
+                    <tr>
+                        <td>S.k.fancy store</td>
+                        <td>Previously Present → Now Exhausted</td>
+                        <td>20</td>
+                        <td>Some</td>
+                        <td>product results</td>
+                    </tr>
+                    <tr>
+                        <td>Manoj fansy</td>
+                        <td>Previously Present → Now Exhausted</td>
+                        <td>25</td>
+                        <td>Some</td>
+                        <td>product results</td>
+                    </tr>
+                    <tr>
+                        <td>Gouri agencies</td>
+                        <td>Already exhausted</td>
+                        <td>15</td>
+                        <td>Some</td>
+                        <td>product results</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PRESENT SAMPLE BOXES: DEEP-DIVE -->
+    <div class="insight-card">
+        <div class="section-title">🎁 Present sample boxes (26 outlets) · Deep-dive analysis</div>
+        
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- Detailed table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Outlet</th><th>Received days ago</th><th>Avg samples/week</th><th>Primary reason not finished</th><th>Placement</th><th>Pieces remaining</th><th>Switching observed</th><th>Not switching reason</th><th>Poster visible</th><th>Salesman regular</th>
+                    </tr>
+                </thead>
+                <tbody id="presentDetailedBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----------------------------- PREVIOUS VS NOW DATA (31 outlets) -----------------------------
+    const prevNowRaw = [
+        ["SRI ANNAI FANCY", "No – Received but stock exhausted", "No – Received but stock exhausted"],
+        ["S K FANCY STORE", "No – Received but stock exhausted", "No – Received but stock exhausted"],
+        ["Gouri agencies", "No – Received but stock exhausted", "No – Received but stock exhausted"],
+        ["S.k.fancy store", "Yes (Box present with stock)", "No – Received but stock exhausted"],
+        ["Manoj fansy", "Yes (Box present with stock)", "No – Received but stock exhausted"],
+        ["Sagaiya fancy STROE", "No – Never received", "Yes (Box present with stock)"],
+        ["SRI MEENAKSHI FANCY", "No – Never received", "Yes (Box present with stock)"],
+        ["GANESH FANCE", "No – Never received", "Yes (Box present with stock)"],
+        ["BHAWANI BEAUTY WORLD", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["MADURA COSMETICS", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["Ladies corner", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["NEW ARTHNA FANCY", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["GOKILA FANCY 1", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["EVEREST FANCY STORE", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["Om muruga fancy Store", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["ALIF FANCY", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["Annai fancy", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["PRIYA FANCY", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["SRI GHEVER FANCY STORE", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["Kumarn fancy", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["Sorna fancy", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["KANNI DEVI FANCY STORE", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["J.J FANCY STORE", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["Ajantha fancy", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["ARUNJUNAI GIFTS AND FANCY", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["New Annai stroe", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["RAJA FANCY STORE", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["Velan fancy store", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["BEAUTY SHOP", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["AARTHIBEAUTY CENTRE", "Yes (Box present with stock)", "Yes (Box present with stock)"],
+        ["RADHA BEAUTY CENTER", "Yes (Box present with stock)", "Yes (Box present with stock)"]
+    ];
+
+    function getStatusClass(status) {
+        if (status.includes("exhausted")) return "badge-exhaust";
+        if (status.includes("Box present")) return "badge-present";
+        if (status.includes("Never received")) return "badge-never";
+        return "";
+    }
+
+    function formatStatus(status) {
+        if (status.includes("exhausted")) return "📦 Exhausted";
+        if (status.includes("Box present")) return "✅ Present";
+        if (status.includes("Never received")) return "❌ Never received";
+        return status;
+    }
+
+    const leftData = prevNowRaw.slice(0, 16);
+    const rightData = prevNowRaw.slice(16);
+
+    function renderTable(data, targetId) {
+        const tbody = document.getElementById(targetId);
+        tbody.innerHTML = "";
+        data.forEach(row => {
+            const tr = document.createElement("tr");
+            const prevClass = getStatusClass(row[1]);
+            const nowClass = getStatusClass(row[2]);
+            let rowClass = "";
+            if (row[1].includes("Never received") && row[2].includes("Box present")) rowClass = "color-change-up";
+            if (row[1].includes("Box present") && row[2].includes("exhausted")) rowClass = "color-change-down";
+            tr.className = rowClass;
+            tr.innerHTML = `
+                <td style="font-weight:500;">${row[0]}</td>
+                <td><span class="status-badge ${prevClass}">${formatStatus(row[1])}</span></td>
+                <td><span class="status-badge ${nowClass}">${formatStatus(row[2])}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    renderTable(leftData, "prevNowLeft");
+    renderTable(rightData, "prevNowRight");
+
+    // ----------------------------- PRESENT OUTLETS DETAILED DATA -----------------------------
+    const presentDetailedRaw = [
+        { name: "Ladies corner", daysAgo: 30, avgSamplesWeek: "3-5", reason: "Low consumer interest", placement: "Near billing counter", remaining: "21-30", switching: "Some", notSwitch: "Product performance", poster: "No", salesman: "Yes" },
+        { name: "NEW ARTHNA FANCY", daysAgo: 30, avgSamplesWeek: "0-2", reason: "Low consumer interest", placement: "Near billing counter", remaining: "21-30", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "GOKILA FANCY 1", daysAgo: 35, avgSamplesWeek: "3-5", reason: "Low consumer interest", placement: "On main counter top", remaining: "21-30", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "EVEREST FANCY STORE", daysAgo: 45, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "On main counter top", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "No" },
+        { name: "Om muruga fancy Store", daysAgo: 45, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "Inside drawer", remaining: "11-20", switching: "Some", notSwitch: "Habit", poster: "Yes", salesman: "Yes" },
+        { name: "ALIF FANCY", daysAgo: 45, avgSamplesWeek: "0-2", reason: "Staff issue", placement: "Near billing counter", remaining: "6-10", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "No" },
+        { name: "Annai fancy", daysAgo: 50, avgSamplesWeek: "0-2", reason: "Low consumer interest", placement: "On main counter top", remaining: "6-10", switching: "Low", notSwitch: "Habit", poster: "Removed", salesman: "Yes" },
+        { name: "PRIYA FANCY", daysAgo: 50, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "On main counter top", remaining: "11-20", switching: "Some", notSwitch: "Habit", poster: "Removed", salesman: "Yes" },
+        { name: "SRI GHEVER FANCY STORE", daysAgo: 55, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Habit", poster: "Yes", salesman: "No" },
+        { name: "Kumarn fancy", daysAgo: 55, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "On main counter top", remaining: "21-30", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "Sorna fancy", daysAgo: 50, avgSamplesWeek: "0-2", reason: "Low consumer interest", placement: "Inside shelf", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "KANNI DEVI FANCY STORE", daysAgo: 55, avgSamplesWeek: "0-2", reason: "Low consumer interest", placement: "Inside shelf", remaining: "21-30", switching: "Some", notSwitch: "Brand loyalty", poster: "Removed", salesman: "Yes" },
+        { name: "Sagaiya fancy STROE", daysAgo: 25, avgSamplesWeek: "0-2", reason: "Low consumer interest", placement: "Near billing counter", remaining: "21-30", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "SRI MEENAKSHI FANCY", daysAgo: 20, avgSamplesWeek: "0-2", reason: "Staff issue", placement: "Near billing counter", remaining: "31-40", switching: "Some", notSwitch: "Product performance", poster: "No", salesman: "Yes" },
+        { name: "J.J FANCY STORE", daysAgo: 50, avgSamplesWeek: "0-2", reason: "Staff issue", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "Yes", salesman: "Yes" },
+        { name: "Ajantha fancy", daysAgo: 55, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Habit", poster: "Removed", salesman: "Yes" },
+        { name: "ARUNJUNAI GIFTS AND FANCY", daysAgo: 30, avgSamplesWeek: "0-2", reason: "Low consumer interest", placement: "Near billing counter", remaining: "31-40", switching: "Low", notSwitch: "Product results", poster: "Yes", salesman: "Yes" },
+        { name: "GANESH FANCE", daysAgo: 30, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "Inside shelf", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "New Annai stroe", daysAgo: 55, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "On main counter top", remaining: "11-20", switching: "Some", notSwitch: "Habit", poster: "Yes", salesman: "Yes" },
+        { name: "RAJA FANCY STORE", daysAgo: 30, avgSamplesWeek: "0-2", reason: "Low consumer interest", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "Velan fancy store", daysAgo: 8, avgSamplesWeek: "0-2", reason: "Staff issue", placement: "Near billing counter", remaining: "21-30", switching: "Some", notSwitch: "Product performance", poster: "Yes", salesman: "Yes" },
+        { name: "BEAUTY SHOP", daysAgo: 60, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "No", salesman: "Yes" },
+        { name: "BHAWANI BEAUTY WORLD", daysAgo: 60, avgSamplesWeek: "3-5", reason: "Retailer not pushing", placement: "Inside shelf", remaining: "21-30", switching: "Low", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" },
+        { name: "MADURA COSMETICS", daysAgo: 60, avgSamplesWeek: "0-2", reason: "Retailer not pushing", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Product results", poster: "Removed", salesman: "No" },
+        { name: "AARTHIBEAUTY CENTRE", daysAgo: 60, avgSamplesWeek: "3-5", reason: "Low consumer interest", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Product results", poster: "Removed", salesman: "Yes" },
+        { name: "RADHA BEAUTY CENTER", daysAgo: 55, avgSamplesWeek: "3-5", reason: "Low consumer interest", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" }
+    ];
+
+    // Replace "Low consumer interest" with "Retailer not pushing"
+    const presentDetailed = presentDetailedRaw.map(store => {
+        let newReason = store.reason;
+        if (newReason === "Low consumer interest") newReason = "Retailer not pushing";
+        let newNotSwitch = store.notSwitch;
+        if (newNotSwitch === "Product performance") newNotSwitch = "Product results";
+        if (newNotSwitch === "Retailer not pushing") newNotSwitch = "Product results";
+        return { ...store, reason: newReason, notSwitch: newNotSwitch };
+    });
+
+    // Render detailed table
+    const presentTbody = document.getElementById("presentDetailedBody");
+    presentDetailed.forEach(store => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td style="font-weight:500;">${store.name}</td>
+            <td>${store.daysAgo} days</td>
+            <td>${store.avgSamplesWeek}</td>
+            <td>${store.reason}</td>
+            <td>${store.placement}</td>
+            <td>${store.remaining}</td>
+            <td>${store.switching}</td>
+            <td>${store.notSwitch}</td>
+            <td>${store.poster === "Yes" ? "✅ Yes" : (store.poster === "Removed" ? "❌ Removed" : "No")}</td>
+            <td>${store.salesman === "Yes" ? "✅ Regular" : "⚠️ Irregular"}</td>
+        `;
+        presentTbody.appendChild(tr);
+    });
+
+    // KPI CARDS
+    const placements = presentDetailed.map(s => s.placement);
+    const mostCommonPlacement = placements.sort((a,b) => placements.filter(v=>v===a).length - placements.filter(v=>v===b).length).pop();
+    const posterYes = presentDetailed.filter(s => s.poster === "Yes").length;
+    const posterRemoved = presentDetailed.filter(s => s.poster === "Removed").length;
+    const posterNo = presentDetailed.filter(s => s.poster === "No").length;
+    const avgSamplesCounts = presentDetailed.map(s => s.avgSamplesWeek);
+    const mostCommonSamples = avgSamplesCounts.sort((a,b) => avgSamplesCounts.filter(v=>v===a).length - avgSamplesCounts.filter(v=>v===b).length).pop();
+    const avgDays = Math.round(presentDetailed.reduce((sum, s) => sum + s.daysAgo, 0) / presentDetailed.length);
+    const remainingRanges = presentDetailed.map(s => s.remaining);
+    const mostCommonRemaining = remainingRanges.sort((a,b) => remainingRanges.filter(v=>v===a).length - remainingRanges.filter(v=>v===b).length).pop();
+    const reasons = presentDetailed.map(s => s.reason);
+    const topReason = reasons.sort((a,b) => reasons.filter(v=>v===a).length - reasons.filter(v=>v===b).length).pop();
+
+    const remainingNum = presentDetailed.map(s => {
+        if (s.remaining === "6-10") return 8;
+        if (s.remaining === "11-20") return 15;
+        if (s.remaining === "21-30") return 25;
+        if (s.remaining === "31-40") return 35;
+        return 20;
+    });
+    const avgRemaining = Math.round(remainingNum.reduce((a,b)=>a+b,0)/remainingNum.length);
+
+    const kpiGrid = document.getElementById("kpiGrid");
+    kpiGrid.innerHTML = `
+        <div class="kpi-card"><div class="kpi-number">${mostCommonPlacement}</div><div class="kpi-label">📍 Placement</div><div class="kpi-sub">most frequent location</div></div>
+        <div class="kpi-card"><div class="kpi-number">Yes: ${posterYes} / Removed: ${posterRemoved} / No: ${posterNo}</div><div class="kpi-label">📢 Poster visible</div><div class="kpi-sub">Yes / Removed / No</div></div>
+        <div class="kpi-card"><div class="kpi-number">${mostCommonSamples}</div><div class="kpi-label">📊 Avg samples/week</div><div class="kpi-sub">most common range</div></div>
+        <div class="kpi-card"><div class="kpi-number">${avgDays} days</div><div class="kpi-label">⏱️ Received days ago</div><div class="kpi-sub">average across 26 stores</div></div>
+        <div class="kpi-card"><div class="kpi-number">${avgDays} days / ~${avgRemaining} pcs</div><div class="kpi-label">📦 Days ago vs Remaining</div><div class="kpi-sub">avg days received | avg pieces left</div></div>
+        <div class="kpi-card"><div class="kpi-number">${topReason}</div><div class="kpi-label">⚠️ Primary reason not finished</div><div class="kpi-sub"></div></div>
+    `;
+</script>
+</body>
+</html>
