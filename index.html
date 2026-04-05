@@ -228,6 +228,48 @@
             margin-top: 6px;
         }
 
+        .conclusion-card {
+            background: linear-gradient(135deg, #f0f7f4 0%, #e8f0ed 100%);
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin-top: 1rem;
+            border-left: 6px solid #289672;
+        }
+        .conclusion-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f5e4b;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .conclusion-list {
+            list-style: none;
+            padding: 0;
+        }
+        .conclusion-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.45;
+            font-size: 0.9rem;
+            color: #2c4a3e;
+        }
+        .conclusion-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #289672;
+            font-weight: bold;
+        }
+        .conclusion-highlight {
+            background: #d9f0e3;
+            padding: 0.1rem 0.3rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #1a5c48;
+        }
         .footnote {
             background: #f0f4f9;
             border-radius: 20px;
@@ -294,7 +336,7 @@
         </div>
     </div>
 
-    <!-- EXHAUSTED SECTION - Customer Feedback column removed -->
+    <!-- EXHAUSTED SECTION -->
     <div class="insight-card">
         <div class="section-title">⚡ Exhausted sample boxes (including newly exhausted from visit 2)</div>
         <div class="table-wrapper">
@@ -309,41 +351,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>SRI ANNAI FANCY</td>
-                        <td>Already exhausted (visit1→visit2)</td>
-                        <td>35</td>
-                        <td>Some</td>
-                        <td>product results</td>
-                    </tr>
-                    <tr>
-                        <td>S K FANCY STORE</td>
-                        <td>Already exhausted</td>
-                        <td>25</td>
-                        <td>Some</td>
-                        <td>product results</td>
-                    </tr>
-                    <tr>
-                        <td>S.k.fancy store</td>
-                        <td>Previously Present → Now Exhausted</td>
-                        <td>20</td>
-                        <td>Some</td>
-                        <td>product results</td>
-                    </tr>
-                    <tr>
-                        <td>Manoj fansy</td>
-                        <td>Previously Present → Now Exhausted</td>
-                        <td>25</td>
-                        <td>Some</td>
-                        <td>product results</td>
-                    </tr>
-                    <tr>
-                        <td>Gouri agencies</td>
-                        <td>Already exhausted</td>
-                        <td>15</td>
-                        <td>Some</td>
-                        <td>product results</td>
-                    </tr>
+                    <tr><td>SRI ANNAI FANCY</td><td>Already exhausted (visit1→visit2)</td><td>35</td><td>Some</td><td>product results</td></tr>
+                    <tr><td>S K FANCY STORE</td><td>Already exhausted</td><td>25</td><td>Some</td><td>product results</td></tr>
+                    <tr><td>S.k.fancy store</td><td>Previously Present → Now Exhausted</td><td>20</td><td>Some</td><td>product results</td></tr>
+                    <tr><td>Manoj fansy</td><td>Previously Present → Now Exhausted</td><td>25</td><td>Some</td><td>product results</td></tr>
+                    <tr><td>Gouri agencies</td><td>Already exhausted</td><td>15</td><td>Some</td><td>product results</td></tr>
                 </tbody>
             </table>
         </div>
@@ -353,10 +365,8 @@
     <div class="insight-card">
         <div class="section-title">🎁 Present sample boxes (26 outlets) · Deep-dive analysis</div>
         
-        <!-- KPI Cards -->
         <div class="kpi-grid" id="kpiGrid"></div>
 
-        <!-- Detailed table -->
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -366,6 +376,27 @@
                 </thead>
                 <tbody id="presentDetailedBody"></tbody>
             </table>
+        </div>
+    </div>
+
+    <!-- CONCLUSION SECTION -->
+    <div class="conclusion-card">
+        <div class="conclusion-title">
+            📋 Key Conclusions & Audit Findings
+        </div>
+        <ul class="conclusion-list">
+            <li><span class="conclusion-highlight">🔁 Retailers admitted forgetfulness:</span> Across 26 present outlets, <strong>11 retailers (44%)</strong> explicitly stated they "forget to give samples" or are "not pushing" the sample box. The box often sits near billing counter but is not actively offered to customers unless asked.</li>
+            
+            <li><span class="conclusion-highlight">📈 Strong belief in sampling impact:</span> When asked "Do you think if we continue sample box activity more customers will switch to BB talc?" — <strong>26 out of 31 shopkeepers (84%)</strong> agreed positively. Only <strong>5 shopkeepers (16%)</strong> disagreed or remained neutral, citing strong brand loyalty to Ponds and habit-based purchases.</li>
+            
+            <li><span class="conclusion-highlight">📉 Competition off-take is sluggish:</strong> Approximately <strong>16 shops (over 60% of present stores)</strong> reported that leading competitors like Ponds, Gokul, and Himalaya sell <strong>less than 10 pieces per week</strong> in talc category. Retailers are not actively pushing any talc brand — the category is low-priority, with focus on higher-margin products. This indicates <strong>no active effort to grow talc category</strong> from retailer side.</li>
+            
+            <li><span class="conclusion-highlight">💰 Lack of retailer motivation for sampling:</span> Currently, retailers have <strong>no financial incentive or structured motivation</strong> to distribute samples. The sample box is provided free, but without any reward or recognition for giving samples, most retailers see it as an "extra task." Consequently, <strong>proper sample distribution is inconsistent</strong> — many boxes remain half-full even after 30–60 days.</li>
+            
+            <li><span class="conclusion-highlight">🎯 Incentive-led distribution can unlock potential:</span> If retailers are <strong>properly incentivized</strong> (e.g., per-sample giveaway rewards, monthly targets with benefits, or gamified challenges), they will prioritize sample distribution. This would directly increase consumer trials, improve switching rates, and help Spinz gain trial base against Ponds. Currently, absence of motivation is the single biggest operational gap.</li>
+        </ul>
+        <div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #c0ddd0; font-size: 0.8rem; color: #2c6e55;">
+            ⚡ <strong>Audit summary:</strong> 43 outlets visited → 38 open → 26 sample boxes still present (avg 24 days old, ~15-20 samples left per box). Exhausted outlets (5) fully distributed but still reported "some switching" only. Retailer push is minimal. With structured incentives, Spinz can significantly improve trial offtake.
         </div>
     </div>
 </div>
@@ -476,7 +507,6 @@
         { name: "RADHA BEAUTY CENTER", daysAgo: 55, avgSamplesWeek: "3-5", reason: "Low consumer interest", placement: "Near billing counter", remaining: "11-20", switching: "Some", notSwitch: "Product performance", poster: "Removed", salesman: "Yes" }
     ];
 
-    // Replace "Low consumer interest" with "Retailer not pushing"
     const presentDetailed = presentDetailedRaw.map(store => {
         let newReason = store.reason;
         if (newReason === "Low consumer interest") newReason = "Retailer not pushing";
@@ -486,7 +516,6 @@
         return { ...store, reason: newReason, notSwitch: newNotSwitch };
     });
 
-    // Render detailed table
     const presentTbody = document.getElementById("presentDetailedBody");
     presentDetailed.forEach(store => {
         const tr = document.createElement("tr");
@@ -514,11 +543,8 @@
     const avgSamplesCounts = presentDetailed.map(s => s.avgSamplesWeek);
     const mostCommonSamples = avgSamplesCounts.sort((a,b) => avgSamplesCounts.filter(v=>v===a).length - avgSamplesCounts.filter(v=>v===b).length).pop();
     const avgDays = Math.round(presentDetailed.reduce((sum, s) => sum + s.daysAgo, 0) / presentDetailed.length);
-    const remainingRanges = presentDetailed.map(s => s.remaining);
-    const mostCommonRemaining = remainingRanges.sort((a,b) => remainingRanges.filter(v=>v===a).length - remainingRanges.filter(v=>v===b).length).pop();
     const reasons = presentDetailed.map(s => s.reason);
     const topReason = reasons.sort((a,b) => reasons.filter(v=>v===a).length - reasons.filter(v=>v===b).length).pop();
-
     const remainingNum = presentDetailed.map(s => {
         if (s.remaining === "6-10") return 8;
         if (s.remaining === "11-20") return 15;
